@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENTRO | Connect to the World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif}
+header{height:70px;border-bottom:1px solid #202b40;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#080d19;z-index:5}
+.logo{font-size:27px;font-weight:900;color:#4385ff;letter-spacing:3px}
+header span{color:#9ba9c4;font-size:13px}
+.layout{max-width:1200px;margin:auto;display:grid;grid-template-columns:190px minmax(0,600px) 250px;gap:25px;padding:25px 15px}
+.sidebar a{display:block;color:#dce5f7;text-decoration:none;padding:15px;border-radius:12px;margin-bottom:7px;font-weight:bold}
+.sidebar a:hover{background:#17243b;color:#4d91ff}
+.postbox,.post,.panel{background:#101a2b;border:1px solid #202e45;border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 16px}
+textarea{width:100%;background:#0b1322;border:1px solid #283a58;color:white;border-radius:12px;padding:14px;resize:vertical;min-height:90px;font-size:15px}
+button{background:#347cff;color:white;border:0;border-radius:25px;padding:11px 20px;font-weight:bold;cursor:pointer}
+button:hover{background:#2262db}
+.publish{text-align:right;margin-top:12px}
+.user{font-weight:bold;color:#fff}
+.handle{color:#8293ae;font-size:13px}
+.post p{line-height:1.6;color:#e0e7f5;overflow-wrap:anywhere}
+.actions{display:flex;gap:24px;color:#94a6c5;font-size:13px;margin-top:18px}
+.actions button{background:none;color:#94a6c5;padding:5px}
+.actions button:hover{color:#4385ff}
+.panel p{color:#aab8d0;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#65738d;padding:25px;font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:150px minmax(0,1fr)}.right{display:none}}
+@media(max-width:550px){header{padding:0 18px}.layout{display:block;padding:12px}.sidebar{display:flex;overflow:auto;gap:5px;margin-bottom:15px}.sidebar a{white-space:nowrap;padding:12px 10px;font-size:13px}.postbox,.post{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ZENTRO</div>
+<span>Connect. Share. Discover.</span>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<a href="#">🏠 Home</a>
+<a href="#explore">🔍 Explore</a>
+<a href="#notifications">🔔 Notifications</a>
+<a href="#messages">✉️ Messages</a>
+<a href="#profile">👤 Profile</a>
+</aside>
+
+<main>
+<section class="postbox">
+<h2>What's happening?</h2>
+<textarea id="message" placeholder="Share your thoughts with the world..."></textarea>
+<div class="publish"><button onclick="publishPost()">Post</button></div>
+</section>
+
+<h2>Home Feed</h2>
+<div id="feed">
+<article class="post">
+<div class="user">ZENTRO TEAM <span class="handle">@zentro · Welcome</span></div>
+<p>Welcome to ZENTRO! 🌍 A new world of connection, creativity and conversations starts here. Stay connected!</p>
+<div class="actions">
+<button onclick="likePost(this)">♡ Like 0</button>
+<button onclick="commentPost()">💬 Comment</button>
+<button onclick="sharePost()">↗ Share</button>
+</div>
+</article>
+</div>
+</main>
+
+<aside class="right">
+<section class="panel" id="explore">
+<h2>What's happening</h2>
+<p>🔥 Discover exciting conversations and meet new people.</p>
+<p>🌍 Connect with people around the world.</p>
+</section>
+<section class="panel" id="profile">
+<h2>About ZENTRO</h2>
+<p>Your voice. Your community. Your world.</p>
+</section>
+</aside>
+</div>
+
+<footer>© 2026 ZENTRO. All rights reserved.</footer>
+
+<script>
+function publishPost(){
+const input=document.getElementById("message");
+const value=input.value.trim();
+if(!value){alert("Write something before posting!");return;}
+const post=document.createElement("article");
+post.className="post";
+const name=document.createElement("div");
+name.className="user";
+name.textContent="ZENTRO MEMBER";
+const handle=document.createElement("span");
+handle.className="handle";
+handle.textContent=" · Just now";
+name.appendChild(handle);
+const content=document.createElement("p");
+content.textContent=value;
+const actions=document.createElement("div");
+actions.className="actions";
+actions.innerHTML='<button onclick="likePost(this)">♡ Like 0</button><button onclick="commentPost()">💬 Comment</button><button onclick="sharePost()">↗ Share</button>';
+post.append(name,content,actions);
+document.getElementById("feed").prepend(post);
+input.value="";
+}
+function likePost(button){
+let count=Number(button.dataset.count||0);
+count=button.dataset.liked==="yes"?count-1:count+1;
+button.dataset.count=count;
+button.dataset.liked=count>0?"yes":"no";
+button.textContent=(count>0?"♥ Like ":"♡ Like ")+count;
+}
+function commentPost(){alert("Comments are coming in the next development stage!");}
+function sharePost(){if(navigator.share){navigator.share({title:"ZENTRO",text:"Join the conversation on ZENTRO!"});}else{alert("Share ZENTRO with your friends!");}}
+</script>
+</body>
+</html>
